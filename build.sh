@@ -1,7 +1,10 @@
 #!/bin/bash
 # Builds firmware, app, installer and zip. "./build.sh" raises the last version number, "./build.sh same" keeps it.
+# REFASM is the v4.6 folder of https://github.com/mono/reference-assemblies. Building against it, not against
+# Mono's own libraries, keeps out functions that Windows does not have. ApiCheck then confirms it.
 # Needs: avr-gcc 7.3, mono-mcs, mingw-w64 windres, nsis, zip. CORE and GLCD as for firmware/build.sh.
 set -eu
+: "${REFASM:?path to the .NET Framework 4.6 reference assemblies}"
 cd "$(dirname "$0")"; ROOT=$PWD
 if [ "${1:-}" != same ]; then awk -F. '{print $1"."$2"."$3+1}' VERSION > VERSION.new; mv VERSION.new VERSION; fi
 V=$(cat VERSION); NAME="VU3INI Antuino Upgrade"
@@ -29,7 +32,8 @@ BEGIN
 END
 R
 (cd out && x86_64-w64-mingw32-windres --preprocessor=gcc --preprocessor-arg=-E --preprocessor-arg=-xc --preprocessor-arg=-DRC_INVOKED -O res -o app.res app.rc)
-mcs -langversion:7 -optimize+ -warn:4 -target:winexe -platform:x64 -win32res:out/app.res -out:"$STAGE/$NAME.exe" -r:System.dll -r:System.Core.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll app/src/Core/*.cs app/src/UI/*.cs
+mcs -nostdlib -noconfig -langversion:7 -optimize+ -warn:4 -target:winexe -platform:x64 -win32res:out/app.res -out:"$STAGE/$NAME.exe" -r:"$REFASM/mscorlib.dll" -r:"$REFASM/System.dll" -r:"$REFASM/System.Core.dll" -r:"$REFASM/System.Drawing.dll" -r:"$REFASM/System.Windows.Forms.dll" app/src/Core/*.cs app/src/UI/*.cs
+tests/api_check.sh "$STAGE/$NAME.exe"
 cp installer/app.config "$STAGE/$NAME.exe.config"
 cp third_party/avrdude/* "$STAGE/tools/"; cp third_party/driver/* "$STAGE/driver/"; cp firmware/build/VU3INI_Antuino.hex "$STAGE/firmware/"
 cp firmware/VU3INI_Antuino/LICENSE "$STAGE/licences/GPL-3.0.txt"; cp /usr/share/common-licenses/GPL-2 "$STAGE/licences/GPL-2.0 (AVRDUDE).txt"; cp /usr/share/common-licenses/LGPL-2.1 "$STAGE/licences/LGPL-2.1 (GLCD and Arduino libraries).txt"

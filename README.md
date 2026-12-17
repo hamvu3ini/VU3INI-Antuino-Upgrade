@@ -7,7 +7,7 @@ By Sasanka Boruah, VU3INI. Based on <a href="https://github.com/afarhan/antuinov
 
 <p align="center"><a href="../../releases/latest"><b>Download the installer</b></a></p>
 
-> **Before you install:** version 1.0.0 was tested on a simulated Antuino, not yet on a real one. The app makes a full backup first and can put it back. The Nano's bootloader is never changed, so an interrupted install can be repeated. Use it at your own risk.
+> **Before you install:** the firmware has been written to a real Antuino and verified there, but its measurements have so far been tested only on a simulated one. The app makes a full backup first and can put it back. The Nano's bootloader is never changed, so an interrupted install can be repeated. Use it at your own risk. Version 1.0.0 stops with a "Method not found" error after the install, so please use 1.0.1 or later.
 
 ![Antuino screens](docs/screenshots/antuino-screens.png)
 

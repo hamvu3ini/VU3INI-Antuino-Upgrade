@@ -1,11 +1,14 @@
-# vu3ini-test report: VU3INI Antuino Upgrade 1.0.0 (firmware 3.0.0)
+# vu3ini-test report: VU3INI Antuino Upgrade 1.0.1 (firmware 3.0.0)
 Date: 2026-12-17   Result: PASS WITH NOTES
 
-The notes: nothing here has run on a real Antuino or on real Windows yet. The firmware ran on a simulated Antuino (ATmega328P, display, Si5351a, receiver, knob and the Nano's own bootloader). The Windows program ran under Wine, with the bundled Windows avrdude.
+The notes: version 1.0.0 was the first to run on real Windows with a real Antuino, on 2026-12-17. Connect, backup and install worked and the firmware was verified in the chip. The app then stopped with "Method not found" when it opened the USB link. Version 1.0.1 fixes that. Its steps after the install have not run on real hardware yet.
+
+In the tests below the firmware ran on a simulated Antuino (ATmega328P, display, Si5351a, receiver, knob and the Nano's own bootloader). The Windows program ran under Wine, with the bundled Windows avrdude.
 
 ## Fixed during testing
 | Issue | Reference | Where | Fix |
 |---|---|---|---|
+| 1.0.0 called a String.Split variant that .NET Framework does not have, so the app could not talk to an upgraded Antuino. The tests missed it because Mono and Wine do have it | Compatibility | DeviceLink.cs, Sweep.cs, build.sh | Built against the real .NET Framework 4.6 files. The build now checks all outside calls (868, none missing) and stops if one does not exist |
 | Program crashed when it opened the port after the install | CWE-755 | DeviceLink.cs | .NET's SerialPort replaced by direct Windows calls (SerialChannel.cs) |
 | Restore left the end of the longer program in the chip | Data integrity | Backup.cs | The whole program area is written, the result is identical to the backup |
 | Port name check accepted a trailing line break | CWE-20 | PortFinder.cs | Anchored with \z |
@@ -34,10 +37,10 @@ The notes: nothing here has run on a real Antuino or on real Windows yet. The fi
 ## Checks not run
 | Check | Why | How Sasanka can run it |
 |---|---|---|
-| Real Antuino | No hardware here | Follow the seven steps. Step 2 makes a backup first |
+| Steps 4 to 7, sweeps and tools on a real Antuino | No hardware here | Follow the seven steps. Step 2 makes a backup first |
 | Accuracy against real resistors | No hardware here | Step 6 with 50 and 100 ohm |
 | Image rejection on 2 m (oscillator at 171 MHz in divide-by-4 mode) | Based on the Si5351 documentation only | PWR mode, 146 MHz, whip on RF IN, key a handheld nearby on low power. A clear rise in level means it works |
-| Real Windows 10 and 11, display scaling above 100 % | Wine only | Install and look through the pages |
+| 1.0.1 on real Windows, display scaling above 100 % | Wine only | Install and look through the pages |
 | USB driver button | Needs real Windows | Only needed if no CH340 port appears |
 
 ## False positives

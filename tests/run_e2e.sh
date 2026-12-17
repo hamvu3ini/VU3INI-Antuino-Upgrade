@@ -5,7 +5,7 @@ MAIN="${3:-E2E}"   # or Faults
 set -eu; cd "$(dirname "$0")"; B="$1"; A="$2"; W=$(mktemp -d); export W
 mkdir -p "$W/app/tools" "$W/app/firmware" "$W/অসম home" "$W/shots"
 cp "$A/bin/avrdude" "$A/etc/avrdude.conf" "$W/app/tools/"; cp ../firmware/build/VU3INI_Antuino.hex "$W/app/firmware/"
-mcs -langversion:7 -main:$MAIN -out:"$W/app/e2e.exe" -r:System.dll -r:System.Core.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll ../app/src/Core/*.cs ../app/src/UI/*.cs $MAIN.cs
+mcs -nostdlib -noconfig -langversion:7 -main:$MAIN -out:"$W/app/e2e.exe" -r:"$REFASM/mscorlib.dll" -r:"$REFASM/System.dll" -r:"$REFASM/System.Core.dll" -r:"$REFASM/System.Drawing.dll" -r:"$REFASM/System.Windows.Forms.dll" ../app/src/Core/*.cs ../app/src/UI/*.cs $MAIN.cs
 python3 - "$B/eeprom_1.hex" "$W/ee.bin" <<'P'
 import sys
 m=bytearray(b'\xff'*1024)
