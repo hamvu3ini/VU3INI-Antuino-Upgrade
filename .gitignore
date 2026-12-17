@@ -1,0 +1,6 @@
+out/
+firmware/build/
+tests/sim/antuino_sim
+*.so
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,60 @@
+VU3INI ANTUINO UPGRADE
+By Sasanka Boruah -VU3INI
+
+
+WHAT YOU NEED
+
+Windows 10 or 11, 64-bit. No internet connection is needed.
+An Antuino v2 with the graphical screen, and a USB data cable.
+For the best accuracy: a short for RF IN, and 50 and 100 ohm resistors (carbon or metal film) with very short leads.
+
+
+INSTALL
+
+1. Right-click the zip file and choose Extract All.
+2. Run VU3INI_Antuino_Upgrade_Setup. Windows may say "Windows protected your PC", because the program has no paid signing certificate. Choose More info, then Run anyway.
+3. Follow the installer and start the program.
+
+
+UPGRADE THE ANTUINO
+
+The Upgrade page has seven steps. A step opens when the one before it has passed its checks.
+
+1. Connect. Plug in the Antuino and press Check the Antuino. It is the one called USB-SERIAL CH340. Never choose the port of a transceiver.
+2. Back up. The firmware and calibration are read twice, compared and saved in Documents.
+3. Install. The new firmware is written and checked. About 30 seconds. Do not unplug.
+4. Calibrate: open. Nothing on RF IN.
+5. Calibrate: short. The short on RF IN.
+6. Check. Measure the 50 ohm and 100 ohm resistors.
+7. Finish. Switch off and on, look for the splash screen and save the report.
+
+
+THE NEW SCREEN
+
+Turn the knob to move, press to select.
+BAND opens buttons for 160, 80, 60, 40, 30, 20, 17, 15, 12, 10, 6, 2 m and 70 cm. Turn to one and press to jump there.
+PLOT draws the curve and puts the marker on the best point.
+CAL at the right: the factory calibration is still in use.
+QRM at the right: an outside signal is disturbing the SWR reading.
+Hold the knob while switching on to calibrate without a PC.
+
+
+GOING BACK
+
+Upgrade page, step 1, then Backups page, Put the chosen backup back. The Antuino is then exactly as it was.
+
+
+IF THE INSTALL IS INTERRUPTED
+
+The screen may stay blank. The Antuino's bootloader is never touched, so run step 1 and step 3 again.
+
+
+REMOVE THE PROGRAM
+
+Windows Settings, Apps, VU3INI Antuino Upgrade, Uninstall. Your backups and measurements in Documents are kept.
+
+
+LICENCE
+
+GNU GPL v3. The firmware is based on Antuino v2.1 by Ashhar Farhan, VU2ESE. The source code is in the "source" folder where the program is installed.
+Contact: hamvu3ini@gmail.com
